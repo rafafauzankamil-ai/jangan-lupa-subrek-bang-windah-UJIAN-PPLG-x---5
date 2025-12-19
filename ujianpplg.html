@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html>
+<head>
+          <title>Ujian PPLG KELAS X</title>
+     </head>
+<body>
+    <script>
+      
+        let hargaBuku = 5000;
+        let perkumpulanmoney = []; 
+        let diskonbaikhatidariadmin = []; 
+        let cihuy = parseInt(prompt("pembeli hari ini ada berapa bro?"));
+      
+        for (let i = 1; i <= cihuy; i++) {
+           
+let buku = parseInt(prompt("Pembeli ke-" + i + " Beli berapa buku mas bro?"));          
+let totalBayar = 0;
+let jenisDiskon = "";
+
+            if (buku <= 100) {
+                totalBayar = buku * hargaBuku;
+                jenisDiskon = "Tanpa Diskon";
+            } 
+            else if (buku <= 200) {
+               
+     let harga100Pertama = 100 * hargaBuku * 0.95;  
+     let hargaSisa = (buku - 100) * hargaBuku * 0.85;  
+                totalBayar = harga100Pertama + hargaSisa;
+                jenisDiskon = "Kecil";
+            } 
+            else {
+               
+                let harga100Pertama = 100 * hargaBuku * 0.93;  
+                let harga100Kedua = 100 * hargaBuku * 0.83;    
+                let hargaSisa = (buku - 200) * hargaBuku * 0.73;  
+                
+				totalBayar = harga100Pertama + harga100Kedua + hargaSisa;
+                jenisDiskon = "Besar";
+            }
+
+           
+        perkumpulanmoney.push(totalBayar);
+        diskonbaikhatidariadmin.push(jenisDiskon);
+            
+            console.log(`Pembeli ${i}: ${buku} buku = Rp (${totalBayar}) (${jenisDiskon})`);
+        }
+
+			let totalpendapatansibosbiadab = 0;
+			let diskonKecil = 0;
+			let diskonBesar = 0;
+
+        for (let i = 0; i < perkumpulanmoney.length; i++) {
+            totalpendapatansibosbiadab += perkumpulanmoney[i]; 
+            
+            if (diskonbaikhatidariadmin[i] == "Kecil") {
+                diskonKecil++;
+            } else if (diskonbaikhatidariadmin[i] == "Besar") {
+                diskonBesar++;
+            }
+        }
+
+        let rataRata = totalpendapatansibosbiadab / cihuy;
+
+        console.log("=== Data Akhirnya bos ===");
+        console.log("Daftar Bayar: ", perkumpulanmoney);
+			console.log("Total Pendapatan si bos kikir: Rp " + totalpendapatansibosbiadab.toLocaleString('id-ID'));
+			console.log("penghasilan money bos kikir: Rp " + rataRata.toLocaleString('id-ID'));
+			console.log("yang dikasih admin DISKON Kecil " + diskonKecil);
+			console.log("yang dikasih admin DISKON Besar " + diskonBesar);
+    </script>
+</body>
+</html>
